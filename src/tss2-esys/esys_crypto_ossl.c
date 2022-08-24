@@ -12,6 +12,10 @@
 #include <openssl/evp.h>
 #include <openssl/rsa.h>
 #include <openssl/ec.h>
+#include <openssl/base.h>
+#include <openssl/bn.h>
+#include <openssl/mem.h>
+#include <openssl/hmac.h>
 #if OPENSSL_VERSION_NUMBER < 0x30000000L
 #include <openssl/aes.h>
 #else
@@ -72,14 +76,16 @@ typedef struct _IESYS_CRYPTO_CONTEXT {
             OSSL_LIB_CTX *ossl_libctx;
             EVP_MD *ossl_hash_alg;
 #endif
-            EVP_MD_CTX  *ossl_context;
+            EVP_MD_CTX *ossl_hash_context;
+            /* EVP_PKEYS don't support hmac on boringssl */
+            HMAC_CTX *ossl_hmac_context;
             size_t hash_len;
         } hash; /**< the state variables for a HASH or HMAC context */
     };
 } IESYS_CRYPTOSSL_CONTEXT;
 
 static IESYS_CRYPTOSSL_CONTEXT *
-iesys_cryptossl_context_new() {
+iesys_cryptossl_context_new(void) {
     IESYS_CRYPTOSSL_CONTEXT *ctx;
 
     if (!(ctx = calloc(1, sizeof(IESYS_CRYPTOSSL_CONTEXT))))
@@ -99,10 +105,15 @@ iesys_cryptossl_context_new() {
 
 static void
 iesys_cryptossl_context_free(IESYS_CRYPTOSSL_CONTEXT *ctx) {
-    if (!ctx)
+    if (!ctx) {
         return;
-
-    EVP_MD_CTX_free(ctx->hash.ossl_context);
+    }
+    if (ctx->type == IESYS_CRYPTOSSL_TYPE_HASH) {
+        EVP_MD_CTX_free(ctx->hash.ossl_hash_context);
+    }
+    if (ctx->type == IESYS_CRYPTOSSL_TYPE_HMAC) {
+        HMAC_CTX_free(ctx->hash.ossl_hmac_context);
+    }
 #if OPENSSL_VERSION_NUMBER >= 0x30000000L
     EVP_MD_free(ctx->hash.ossl_hash_alg);
     OSSL_LIB_CTX_free(ctx->hash.ossl_libctx);
@@ -201,11 +212,11 @@ iesys_cryptossl_hash_start(IESYS_CRYPTO_CONTEXT_BLOB ** context,
                    "Unsupported hash algorithm (%"PRIu16")", cleanup, hashAlg);
     }
 
-    if (!(mycontext->hash.ossl_context = EVP_MD_CTX_create())) {
+    if (!(mycontext->hash.ossl_hash_context = EVP_MD_CTX_create())) {
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE, "Error EVP_MD_CTX_create", cleanup);
     }
 
-    if (1 != EVP_DigestInit(mycontext->hash.ossl_context,
+    if (1 != EVP_DigestInit(mycontext->hash.ossl_hash_context,
                             mycontext->hash.ossl_hash_alg)) {
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE, "Errror EVP_DigestInit", cleanup);
     }
@@ -248,7 +259,7 @@ iesys_cryptossl_hash_update(IESYS_CRYPTO_CONTEXT_BLOB * context,
 
     LOGBLOB_TRACE(buffer, size, "Updating hash with");
 
-    if (1 != EVP_DigestUpdate(mycontext->hash.ossl_context, buffer, size)) {
+    if (1 != EVP_DigestUpdate(mycontext->hash.ossl_hash_context, buffer, size)) {
         return_error(TSS2_ESYS_RC_GENERAL_FAILURE, "OSSL hash update");
     }
 
@@ -307,7 +318,7 @@ iesys_cryptossl_hash_finish(IESYS_CRYPTO_CONTEXT_BLOB ** context,
         return_error(TSS2_ESYS_RC_BAD_SIZE, "Buffer too small");
     }
 
-    if (1 != EVP_DigestFinal(mycontext->hash.ossl_context, buffer, &digest_size)) {
+    if (1 != EVP_DigestFinal(mycontext->hash.ossl_hash_context, buffer, &digest_size)) {
         return_error(TSS2_ESYS_RC_GENERAL_FAILURE, "Ossl error.");
     }
 
@@ -392,32 +403,18 @@ iesys_cryptossl_hmac_start(IESYS_CRYPTO_CONTEXT_BLOB ** context,
                    "Unsupported hash algorithm (%"PRIu16")", cleanup, hashAlg);
     }
 
-    if (!(mycontext->hash.ossl_context = EVP_MD_CTX_create())) {
+    if (!(mycontext->hash.ossl_hmac_context = HMAC_CTX_new())) {
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE,
                    "Error EVP_MD_CTX_create", cleanup);
     }
 
-#if OPENSSL_VERSION_NUMBER < 0x10101000L
-    if (!(hkey = EVP_PKEY_new_mac_key(EVP_PKEY_HMAC, NULL, key, size))) {
-#else
-    /* this is preferred, but available since OpenSSL 1.1.1 only */
-    if (!(hkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_HMAC, NULL, key, size))) {
-#endif
-        goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE,
-                   "Failed to create HMAC key", cleanup);
-    }
-
-    if(1 != EVP_DigestSignInit(mycontext->hash.ossl_context, NULL,
-                               mycontext->hash.ossl_hash_alg, NULL, hkey)) {
+    if (1 != HMAC_Init_ex(mycontext->hash.ossl_hmac_context, key, size, mycontext->hash.ossl_hash_alg, NULL)) {
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE,
                    "DigestSignInit", cleanup);
     }
 
     mycontext->type = IESYS_CRYPTOSSL_TYPE_HMAC;
-
     *context = (IESYS_CRYPTO_CONTEXT_BLOB *) mycontext;
-
-    EVP_PKEY_free(hkey);
 
     return TSS2_RC_SUCCESS;
 
@@ -455,7 +452,7 @@ iesys_cryptossl_hmac_update(IESYS_CRYPTO_CONTEXT_BLOB * context,
     LOGBLOB_TRACE(buffer, size, "Updating hmac with");
 
     /* Call update with the message */
-    if(1 != EVP_DigestSignUpdate(mycontext->hash.ossl_context, buffer, size)) {
+    if(1 != HMAC_Update(mycontext->hash.ossl_hmac_context, buffer, size)) {
         return_error(TSS2_ESYS_RC_GENERAL_FAILURE, "OSSL HMAC update");
     }
 
@@ -516,7 +513,7 @@ iesys_cryptossl_hmac_finish(IESYS_CRYPTO_CONTEXT_BLOB ** context,
         return_error(TSS2_ESYS_RC_BAD_SIZE, "Buffer too small");
     }
 
-    if (1 != EVP_DigestSignFinal(mycontext->hash.ossl_context, buffer, size)) {
+    if (1 != HMAC_Final(mycontext->hash.ossl_hmac_context, buffer, (unsigned int*)size)) {
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE, "DigestSignFinal", cleanup);
     }
 
@@ -777,7 +774,7 @@ iesys_cryptossl_pk_encrypt(TPM2B_PUBLIC * pub_tpm_key,
                    "Could not duplicate OAEP label", cleanup);
     }
 
-    if (1 != EVP_PKEY_CTX_set0_rsa_oaep_label(ctx, label_copy, strlen(label_copy)+1)) {
+    if (1 != EVP_PKEY_CTX_set0_rsa_oaep_label(ctx, (uint8_t*)label_copy, strlen(label_copy)+1)) {
         OPENSSL_free(label_copy);
         goto_error(r, TSS2_ESYS_RC_GENERAL_FAILURE,
                    "Could not set RSA label.", cleanup);
@@ -947,12 +944,6 @@ iesys_cryptossl_get_ecdh_point(TPM2B_PUBLIC *key,
         curveId = NID_secp521r1;
         key_size = 66;
         break;
-#if OPENSSL_VERSION_NUMBER >= 0x10101000L
-    case TPM2_ECC_SM2_P256:
-        curveId = NID_sm2;
-        key_size = 32;
-        break;
-#endif
     default:
         return_error(TSS2_ESYS_RC_NOT_IMPLEMENTED,
                      "ECC curve not implemented.");
@@ -1244,6 +1235,6 @@ iesys_cryptossl_sym_aes_decrypt(uint8_t * key,
  * a return code.
  */
 TSS2_RC
-iesys_cryptossl_init() {
+iesys_cryptossl_init(void) {
     return TSS2_RC_SUCCESS;
 }
