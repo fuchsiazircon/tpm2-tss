@@ -64,10 +64,10 @@ Esys_Initialize(ESYS_CONTEXT ** esys_context, TSS2_TCTI_CONTEXT * tcti,
                  TSS2_ESYS_RC_MEMORY, cleanup_return);
 
     /* If no tcti was provided, initialize the default one. */
-    if (tcti == NULL) {
+    /*if (tcti == NULL) {
         r = Tss2_TctiLdr_Initialize (NULL, &tcti);
         goto_if_error(r, "Initialize default tcti.", cleanup_return);
-    }
+    }*/
 
     /* Initialize the ESAPI */
     r = Tss2_Sys_Initialize((*esys_context)->sys, syssize, tcti, abiVersion);
@@ -86,7 +86,7 @@ Esys_Initialize(ESYS_CONTEXT ** esys_context, TSS2_TCTI_CONTEXT * tcti,
 cleanup_return:
     /* If we created the tcti ourselves, we must clean it up */
     if ((*esys_context)->tcti_app_param == NULL && tcti != NULL) {
-        Tss2_TctiLdr_Finalize(&tcti);
+        /*Tss2_TctiLdr_Finalize(&tcti);*/
     }
 
     /* No need to finalize (*esys_context)->sys only free since

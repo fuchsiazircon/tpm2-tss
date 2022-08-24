@@ -20,8 +20,10 @@
 
 TSS2_RC Tss2_Sys_ExecuteAsync(TSS2_SYS_CONTEXT *sysContext)
 {
+
     _TSS2_SYS_CONTEXT_BLOB *ctx = syscontext_cast(sysContext);
     TSS2_RC rval;
+
 
     if (!ctx)
         return TSS2_SYS_RC_BAD_REFERENCE;
@@ -32,6 +34,7 @@ TSS2_RC Tss2_Sys_ExecuteAsync(TSS2_SYS_CONTEXT *sysContext)
     rval = Tss2_Tcti_Transmit(ctx->tctiContext,
                               HOST_TO_BE_32(req_header_from_cxt(ctx)->commandSize),
                               ctx->cmdBuffer);
+
     if (rval)
         return rval;
 
