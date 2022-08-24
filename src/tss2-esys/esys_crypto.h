@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "tss2_tpm2_types.h"
 #include "tss2-sys/sysapi_util.h"
+#include "config.h"
 #if defined(OSSL)
 #include "esys_crypto_ossl.h"
 #elif defined(MBED)
@@ -102,7 +103,7 @@ TSS2_RC iesys_crypto_KDFe(
     UINT32 bit_size,
     BYTE *key);
 
-TSS2_RC iesys_initialize_crypto();
+TSS2_RC iesys_initialize_crypto(void);
 
 #ifdef __cplusplus
 } /* extern "C" */
