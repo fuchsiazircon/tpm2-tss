@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c93ea0_9fc3ed09",
+        "filename": "src/tss2-esys/esys_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 42366
+      },
+      "writtenOn": "2022-09-14T16:35:43Z",
+      "side": 0,
+      "message": "Basically this change to esys_context removes all references to the TCTI loader:\nhttps://manpages.debian.org/testing/libtss2-dev/tss2-tctildr.7.en.html\n\nThis loader is used to try \"guess\" what TCTI interface we want. We don\u0027t want this because it won\u0027t work on Fuchsia and instead opt for an explicit model if you do not provide a TCTI interface we just return null instead of try and load some DLLs from disk. The reason this in particular is valid is because TCTI would execute this function see the magic is different and return nothing. So it is essentially a NOP.",
+      "parentUuid": "ab572f43_0829905c",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "512b90dd3a5b814ea4eca973b70e92538fd630c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8690fe85_b0cf4eee",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-14T00:09:03Z",
       "side": 0,
       "message": "Why remove this?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 79
+      },
+      "revId": "512b90dd3a5b814ea4eca973b70e92538fd630c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445fe92f_ea0ae63a",
+        "filename": "src/tss2-mu/tpms-types.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 42366
+      },
+      "writtenOn": "2022-09-14T16:35:43Z",
+      "side": 0,
+      "message": "This had an incorrect type specification for the format. Since it was a logging error I just removed it. But I have now converted this to %d which resolves the compiler error and leaves the logging. The issue is that first format parameter isn\u0027t valid for the int expression. It trys to downcast it to an unsigned char but we don\u0027t support that with -Werror,-Wformat.",
+      "parentUuid": "8690fe85_b0cf4eee",
       "range": {
         "startLine": 119,
         "startChar": 0,
