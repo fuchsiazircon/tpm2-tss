@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0daa5511_4b748cf4",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:36:52Z",
+      "side": 1,
+      "message": "Addendum: This should be another CL, but I\u0027d recommend adding `__WARN_UNUSED_RESULT` from `zircon/compiler.h` to functions in `//src/security/lib/fuchsia-tcti/include/fuchsia-tcti.h`",
+      "parentUuid": "9ca12f07_9f6b3b3c",
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e6f793e_2d3ad903",
         "filename": "src/tss2-tcti/tcti-fuchsia.c",
         "patchSetId": 5
