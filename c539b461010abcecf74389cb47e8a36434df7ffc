@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d659ba5f_9a5b6d1e",
+        "filename": "src/tss2-esys/esys_crypto_ossl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 42366
+      },
+      "writtenOn": "2022-09-14T16:45:33Z",
+      "side": 1,
+      "message": "Going to take a patch here instead of rolling our own.",
+      "parentUuid": "9b3a08aa_31a32d50",
+      "range": {
+        "startLine": 516,
+        "startChar": 67,
+        "endLine": 516,
+        "endChar": 86
+      },
+      "revId": "c539b461010abcecf74389cb47e8a36434df7ffc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218b0e4f_542e500c",
