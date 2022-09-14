@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a321777_00a39e05",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T18:00:51Z",
+      "side": 1,
+      "message": "nit: looks like this needs one more `fx format-code`...",
+      "revId": "44170a3a7c2ffb9e4688454679bb51bb17f0a078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
