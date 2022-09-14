@@ -627,8 +627,8 @@ tpm2_err_handler_fmt0(TSS2_RC rc)
 
     clearbuf(buf);
 
-    char *e = tpm2_rc_fmt0_S_get(rc) ? "warn" : "error";
-    char *v = tpm2_rc_tpm_fmt0_V_get(rc) ? "2.0" : "1.2";
+    const char *e = tpm2_rc_fmt0_S_get(rc) ? "warn" : "error";
+    const char *v = tpm2_rc_tpm_fmt0_V_get(rc) ? "2.0" : "1.2";
     catbuf(buf, "%s(%s): ", e, v);
 
     UINT8 errnum = tpm2_rc_fmt0_error_get(rc);
