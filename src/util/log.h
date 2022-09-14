@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include "config.h"
 #include "util/aux_util.h"
 
 #ifndef LOGMODULE
