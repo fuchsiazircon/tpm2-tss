@@ -29,7 +29,7 @@
  *       Device /dev/tpm0 (hardware TPM)
  *       TCP socket localhost:2321 (TPM simulator)
  * @param esys_context [out] The ESYS_CONTEXT.
- * @param tcti [in] The TCTI context used to connect to the TPM (may be NULL).
+ * @param tcti [in] The TCTI context used to connect to the TPM (may NOT be NULL).
  * @param abiVersion [in,out] The abi version to check and the abi version
  *        supported by this implementation (may be NULL).
  * @retval TSS2_ESYS_RC_SUCCESS if the function call was a success.
@@ -63,10 +63,16 @@ Esys_Initialize(ESYS_CONTEXT ** esys_context, TSS2_TCTI_CONTEXT * tcti,
     goto_if_null((*esys_context)->sys, "Error: During malloc.",
                  TSS2_ESYS_RC_MEMORY, cleanup_return);
 
-    /* If no tcti was provided, initialize the default one. */
+    /* If no tcti was provided exit out and return an error.
+     * Fuchsia Porting Note: At head this attempted to initialize a default TPM
+     * TCTI. This default could never work on Fuchsia and would bring in a
+     * link time dependency that could not be resolved. Providing NULL and
+     * initializing it isn't viable either because of how we construct our
+     * custom TCTI object.
+     */
     if (tcti == NULL) {
-        r = Tss2_TctiLdr_Initialize (NULL, &tcti);
-        goto_if_error(r, "Initialize default tcti.", cleanup_return);
+      r = TSS2_ESYS_RC_BAD_VALUE;
+      goto_if_error(r, "Tcti was NULL.", cleanup_return);
     }
 
     /* Initialize the ESAPI */
@@ -84,11 +90,6 @@ Esys_Initialize(ESYS_CONTEXT ** esys_context, TSS2_TCTI_CONTEXT * tcti,
     return TSS2_RC_SUCCESS;
 
 cleanup_return:
-    /* If we created the tcti ourselves, we must clean it up */
-    if ((*esys_context)->tcti_app_param == NULL && tcti != NULL) {
-        Tss2_TctiLdr_Finalize(&tcti);
-    }
-
     /* No need to finalize (*esys_context)->sys only free since
        it is the last goto in this function. */
     free((*esys_context)->sys);
@@ -132,12 +133,6 @@ Esys_Finalize(ESYS_CONTEXT ** esys_context)
     /* Finalize the syscontext */
     Tss2_Sys_Finalize((*esys_context)->sys);
     free((*esys_context)->sys);
-
-    /* If no tcti context was provided during initialization, then we need to
-       finalize the tcti context here. */
-    if (tctcontext != NULL) {
-        Tss2_TctiLdr_Finalize(&tctcontext);
-    }
 
     /* Free esys_context */
     free(*esys_context);
