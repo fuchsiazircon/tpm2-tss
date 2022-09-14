@@ -16,6 +16,52 @@
       "message": "Friendly Ping.",
       "revId": "c539b461010abcecf74389cb47e8a36434df7ffc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3a08aa_31a32d50",
+        "filename": "src/tss2-esys/esys_crypto_ossl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 25822
+      },
+      "writtenOn": "2022-09-14T00:09:03Z",
+      "side": 1,
+      "message": "Is this guaranteed not to be lossy?",
+      "range": {
+        "startLine": 516,
+        "startChar": 67,
+        "endLine": 516,
+        "endChar": 86
+      },
+      "revId": "c539b461010abcecf74389cb47e8a36434df7ffc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218b0e4f_542e500c",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25822
+      },
+      "writtenOn": "2022-09-14T00:09:03Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "c539b461010abcecf74389cb47e8a36434df7ffc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

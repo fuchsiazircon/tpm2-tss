@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab572f43_0829905c",
+        "filename": "src/tss2-esys/esys_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 25822
+      },
+      "writtenOn": "2022-09-14T00:09:03Z",
+      "side": 0,
+      "message": "Why is this valid to remove?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "512b90dd3a5b814ea4eca973b70e92538fd630c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8690fe85_b0cf4eee",
+        "filename": "src/tss2-mu/tpms-types.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 25822
+      },
+      "writtenOn": "2022-09-14T00:09:03Z",
+      "side": 0,
+      "message": "Why remove this?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 79
+      },
+      "revId": "512b90dd3a5b814ea4eca973b70e92538fd630c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
