@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d038cee_5b4511a8",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "super-super-nit: maybe these parameter names match the spec, but here in `transmit` you have `size`/`cmd_buf` and in `receive` you have `response_size`/`response_buf`. Could those be more consistent?",
+      "range": {
+        "startLine": 35,
+        "startChar": 59,
+        "endLine": 35,
+        "endChar": 94
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388886f5_eeeb8804",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "These lines seems like a no-op... `rc` has to be `TSS2_RC_SUCCESS` as of line 46.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca12f07_9f6b3b3c",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "Is this supposed to be `rc \u003d fuchsia_tpm_send(...)`? That function returns an `int` and not a `TSS2_RC`, so it may be more like:\n\n```\nif (!fuchsia_tpm_send(...)) {\n  return TSS2_TCTI_RC_IO_ERROR;\n}\n```",
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6f793e_2d3ad903",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "super-nit: be explicit and `return TSS2_RC_SUCCESS;`",
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48955b5_d34b9e70",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "`fx format-code --files\u003dsrc/tss2-tcti/tcti-fuchsia.c`",
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12329458_5e7ab95c",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "This is just a no-op... recommend\n```\nvoid tcti_fuchsia_finalize(TSS2_TCTI_CONTEXT *tctiContext) {}\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b418adea_559c715a",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "`fx format-code --files\u003dsrc/tss2-tcti/tcti-fuchsia.c`",
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbd6f19_58b62625",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "Who are the consumers of this interface? If it\u0027s something we control and can guarantee will never try to use the interface asynchronously, this should be a stricter error. If it\u0027s 3p, it perhaps should also be a louder warning so that they know their assumption are invalid.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1ccb3a_fe6961ef",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "Why `10`?i.e. Is there a symbol or `sizeof` we could use here?",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d45820_cd1ba4f3",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "Same question as for `timeout` in `receive`.",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b7948f_b26b60cc",
+        "filename": "src/tss2-tcti/tcti-fuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-09-14T17:30:01Z",
+      "side": 1,
+      "message": "nit: Perhaps add a comment explaining why this value... Is it based on something else? Are we sure upstream/another fork won\u0027t reuse it and cause problems? etc.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "59ac5090486cbf45522b1f26a627c8936472d336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
