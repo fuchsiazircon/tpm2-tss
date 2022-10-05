@@ -90,7 +90,9 @@
 #define LT_OBJDIR ".libs/"
 
 /* "Trace log level" */
+#ifndef MAXLOGLEVEL
 #define MAXLOGLEVEL 6
+#endif
 
 /* mbedTLS cryptographic backend */
 /* #undef MBED */
