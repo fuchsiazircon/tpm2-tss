@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7b76b1_33f118b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 42366
+      },
+      "writtenOn": "2022-10-06T16:10:59Z",
+      "side": 1,
+      "message": "Port TPM2-TSS to BoringSSL.",
+      "revId": "e89afb7e48a2d5c312e791fc060b297e86bc99b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
