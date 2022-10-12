@@ -99,7 +99,7 @@ TSS2_RC tcti_fuchsia_receive(TSS2_TCTI_CONTEXT *tctiContext, size_t *response_si
   TSS2_TCTI_FUCHSIA_CONTEXT *tcti_fuchsia = tcti_fuchsia_context_cast(tctiContext);
   TSS2_TCTI_COMMON_CONTEXT *tcti_common = tcti_fuchsia_down_cast(tcti_fuchsia);
   TSS2_RC rc;
-  int ret = 0;
+  size_t ret = 0;
 
   rc = tcti_common_receive_checks(tcti_common, response_size, TCTI_FUCHSIA_MAGIC);
   if (rc != TSS2_RC_SUCCESS) {
@@ -144,7 +144,7 @@ TSS2_RC tcti_fuchsia_receive(TSS2_TCTI_CONTEXT *tctiContext, size_t *response_si
     ret =
         fuchsia_tpm_recv(tcti_fuchsia->internal, (unsigned char *)&response_buffer[TPM_HEADER_SIZE],
                          tcti_common->header.size - TPM_HEADER_SIZE);
-    if (ret < (ssize_t)tcti_common->header.size - TPM_HEADER_SIZE) {
+    if (ret < tcti_common->header.size - TPM_HEADER_SIZE) {
       rc = TSS2_TCTI_RC_IO_ERROR;
       goto out;
     }
@@ -218,6 +218,21 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, con
   }
   return TSS2_RC_SUCCESS;
 }
+
+
+TSS2_RC Tss2_Tcti_Fuchsia_Init_Ex(TSS2_TCTI_CONTEXT **tctiContext, const char *conf) {
+    size_t context_size;
+    TSS2_RC rc = Tss2_Tcti_Fuchsia_Init(NULL, &context_size, conf);
+    if (rc != TSS2_RC_SUCCESS) {
+        return rc;
+    }
+    rc = Tss2_Tcti_Fuchsia_Init(*tctiContext, &context_size, conf);
+    if (rc != TSS2_RC_SUCCESS) {
+        return rc;
+    }
+    return TSS2_RC_SUCCESS;
+}
+
 
 const TSS2_TCTI_INFO tss2_tcti_info = {
     .version = TCTI_VERSION,
