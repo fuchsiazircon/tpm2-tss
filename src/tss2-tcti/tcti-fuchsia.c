@@ -92,7 +92,15 @@ TSS2_RC tcti_fuchsia_get_poll_handles(TSS2_TCTI_CONTEXT *tctiContext,
   return TSS2_TCTI_RC_NOT_IMPLEMENTED;
 }
 
-void tcti_fuchsia_finalize(TSS2_TCTI_CONTEXT *tctiContext) {}
+void tcti_fuchsia_finalize(TSS2_TCTI_CONTEXT *tctiContext) {
+  TSS2_TCTI_FUCHSIA_CONTEXT *tcti_fuchsia = tcti_fuchsia_context_cast(tctiContext);
+  TSS2_TCTI_COMMON_CONTEXT *tcti_common = tcti_fuchsia_down_cast(tcti_fuchsia);
+  if (tcti_fuchsia == NULL) {
+    return;
+  }
+  fuchsia_tpm_finalize(tcti_fuchsia->internal);
+  tcti_common->state = TCTI_STATE_FINAL;
+}
 
 TSS2_RC tcti_fuchsia_receive(TSS2_TCTI_CONTEXT *tctiContext, size_t *response_size,
                              unsigned char *response_buffer, int32_t timeout) {
@@ -196,10 +204,16 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, con
   if (size == NULL) {
     return TSS2_TCTI_RC_BAD_VALUE;
   }
-  // Ignore any config passed in.
-  if (conf != NULL) {
-    LOG_WARNING("conf is not NULL. Configurations are not supported in Fuchsia.");
+
+  if (conf == NULL || strcmp(conf, "agent") == 0) {
+    tcti_fuchsia->internal = fuchsia_tpm_init();
+  } else if (strcmp(conf, "device") == 0) {
+    tcti_fuchsia->internal = fuchsia_tpm_dev_init();
+  }  else {
+    LOG_WARNING("Invalid configuration value.");
+    return TSS2_TCTI_RC_BAD_VALUE;
   }
+
   // Return the size of our opaque context, this is called first in one init call and
   // a second call is then made with this context allocated.
   if (tctiContext == NULL) {
@@ -207,8 +221,6 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, con
     return TSS2_RC_SUCCESS;
   }
   LOG_DEBUG("Initializing fuchsia TCTI");
-
-  tcti_fuchsia->internal = fuchsia_tpm_init();
 
   tcti_fuchsia_init_context_data(tcti_common);
   rc = tcti_fuchsia_set_locality(tctiContext, 0);
