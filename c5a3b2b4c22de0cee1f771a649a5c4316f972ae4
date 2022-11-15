@@ -60,6 +60,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "021de966_7c55e8b4",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 42366
+      },
+      "writtenOn": "2022-11-15T16:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec4ac3b_25836622",
+      "revId": "c5a3b2b4c22de0cee1f771a649a5c4316f972ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "740ef05e_cd349984",
         "filename": "src/tss2-tcti/tcti-fuchsia.c",
         "patchSetId": 2
