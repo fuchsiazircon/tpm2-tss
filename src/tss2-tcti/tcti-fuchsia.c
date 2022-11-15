@@ -205,13 +205,8 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, con
     return TSS2_TCTI_RC_BAD_VALUE;
   }
 
-  if (conf == NULL || strcmp(conf, "agent") == 0) {
-    tcti_fuchsia->internal = fuchsia_tpm_init();
-  } else if (strcmp(conf, "device") == 0) {
-    tcti_fuchsia->internal = fuchsia_tpm_dev_init();
-  }  else {
-    LOG_WARNING("Invalid configuration value.");
-    return TSS2_TCTI_RC_BAD_VALUE;
+  if (conf != NULL) {
+    LOG_WARNING("conf is not NULL. Configurations are not supported in Fuchsia.");
   }
 
   // Return the size of our opaque context, this is called first in one init call and
@@ -221,6 +216,7 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, con
     return TSS2_RC_SUCCESS;
   }
   LOG_DEBUG("Initializing fuchsia TCTI");
+  tcti_fuchsia->internal = fuchsia_tpm_init();
 
   tcti_fuchsia_init_context_data(tcti_common);
   rc = tcti_fuchsia_set_locality(tctiContext, 0);

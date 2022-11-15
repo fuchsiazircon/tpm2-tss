@@ -9,10 +9,7 @@ extern "C" {
 
 /**
  * Default TCTI initializer compatible with the function pointer required
- * by TSS2. If a config value of NULL or "agent" is provided the FIDL transport
- * fuchsia.tpm.Command will be used. If a config value of "device" is provided
- * the "/dev/class/tpm" transport will be used. Any other configuration value
- * will result in a BAD_VALUE error.
+ * by TSS2. Any configuration value will be ignored.
  */
 TSS2_RC Tss2_Tcti_Fuchsia_Init(TSS2_TCTI_CONTEXT *tctiContext, size_t *size, const char *conf);
 
