@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170ed56d_ab784246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-11-15T15:09:08Z",
+      "side": 1,
+      "message": "LGTM modulo a doc comment.",
+      "revId": "c5a3b2b4c22de0cee1f771a649a5c4316f972ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8315ff7_830d125a",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-11-15T15:09:08Z",
+      "side": 1,
+      "message": "Nit: it took me a while to find this function, as I looked at this CL before fxr/758542. Could you mention that CL in the commit msg?",
+      "range": {
+        "startLine": 211,
+        "startChar": 29,
+        "endLine": 211,
+        "endChar": 49
+      },
+      "revId": "c5a3b2b4c22de0cee1f771a649a5c4316f972ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec4ac3b_25836622",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-11-15T15:09:08Z",
+      "side": 1,
+      "message": "I recommend updating this function\u0027s comment in `include/tss2/tss2_tcti_fuchsia.h` to describe valid values of `conf` and list possible errors returned.",
+      "revId": "c5a3b2b4c22de0cee1f771a649a5c4316f972ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740ef05e_cd349984",
+        "filename": "src/tss2-tcti/tcti-fuchsia.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2022-11-15T15:09:08Z",
+      "side": 1,
+      "message": "General question: does the `tpm2-tss` stack have any sort of tests for this path?",
+      "revId": "c5a3b2b4c22de0cee1f771a649a5c4316f972ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
