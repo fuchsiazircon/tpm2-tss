@@ -234,6 +234,7 @@ TSS2_RC Tss2_Tcti_Fuchsia_Init_Ex(TSS2_TCTI_CONTEXT **tctiContext, const char *c
     if (rc != TSS2_RC_SUCCESS) {
         return rc;
     }
+    *tctiContext = (TSS2_TCTI_CONTEXT*)calloc(1, context_size);
     rc = Tss2_Tcti_Fuchsia_Init(*tctiContext, &context_size, conf);
     if (rc != TSS2_RC_SUCCESS) {
         return rc;
