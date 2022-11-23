@@ -92,7 +92,7 @@ TSS2_RC tcti_fuchsia_get_poll_handles(TSS2_TCTI_CONTEXT *tctiContext,
   return TSS2_TCTI_RC_NOT_IMPLEMENTED;
 }
 
-void tcti_fuchsia_finalize(TSS2_TCTI_CONTEXT *tctiContext) {
+void Tss2_Tcti_Fuchsia_Finalize(TSS2_TCTI_CONTEXT *tctiContext) {
   TSS2_TCTI_FUCHSIA_CONTEXT *tcti_fuchsia = tcti_fuchsia_context_cast(tctiContext);
   TSS2_TCTI_COMMON_CONTEXT *tcti_common = tcti_fuchsia_down_cast(tcti_fuchsia);
   if (tcti_fuchsia == NULL) {
@@ -181,7 +181,7 @@ void tcti_fuchsia_init_context_data(TSS2_TCTI_COMMON_CONTEXT *tcti_common) {
   TSS2_TCTI_VERSION(tcti_common) = TCTI_VERSION;
   TSS2_TCTI_TRANSMIT(tcti_common) = tcti_fuchsia_transmit;
   TSS2_TCTI_RECEIVE(tcti_common) = tcti_fuchsia_receive;
-  TSS2_TCTI_FINALIZE(tcti_common) = tcti_fuchsia_finalize;
+  TSS2_TCTI_FINALIZE(tcti_common) = Tss2_Tcti_Fuchsia_Finalize;
   TSS2_TCTI_CANCEL(tcti_common) = tcti_fuchsia_cancel;
   TSS2_TCTI_GET_POLL_HANDLES(tcti_common) = tcti_fuchsia_get_poll_handles;
   TSS2_TCTI_SET_LOCALITY(tcti_common) = tcti_fuchsia_set_locality;
